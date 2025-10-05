@@ -1,0 +1,108 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6d9c77f6-92fb-437b-a2ca-cc7e284d389d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://www.techtalkthai.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "90460878-20bc-48f0-bbf8-640dd03ecbd5",
+      "name": "RSS Read"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "MDzM5s17f4GDCUVP",
+          "mode": "list",
+          "cachedResultName": "5577",
+          "cachedResultUrl": "/projects/2yfz1fC3yywxVb3t/datatables/MDzM5s17f4GDCUVP"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "NEW": "={{ $json.pubDate }}"
+          },
+          "matchingColumns": [
+            "NEW"
+          ],
+          "schema": [
+            {
+              "id": "NEW",
+              "displayName": "NEW",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "4fdf1bcc-d6a8-4b39-b84e-817581317956",
+      "name": "Insert row"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "RSS Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6db1bab3-4a4d-44e3-84aa-feb391334d8d",
+  "meta": {
+    "instanceId": "4e00b6bb0a4497fd39db21afc5948466ed03603169dd1f92cc07ec427a1256cc"
+  },
+  "id": "n4OtrukC1v7tGi4h",
+  "tags": []
+}
